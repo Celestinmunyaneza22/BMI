@@ -1,0 +1,10 @@
+import { Bike, Dumbbell, Footprints, PersonStanding, ShieldCheck } from 'lucide-react'
+import PageHeading from '../components/PageHeading'
+
+const activities=[
+ {icon:Footprints,title:'Walking',level:'Beginner friendly',desc:'A simple way to add movement. Start with a comfortable 10–15 minute walk and build up gradually.'},
+ {icon:Bike,title:'Cycling',level:'Low-impact option',desc:'Cycling can support cardiovascular fitness. Adjust the pace and route to your comfort and safety.'},
+ {icon:PersonStanding,title:'Yoga & mobility',level:'Flexible intensity',desc:'Gentle mobility and balance exercises may support flexibility, movement confidence and relaxation.'},
+ {icon:Dumbbell,title:'Strength exercises',level:'Build gradually',desc:'Body-weight movements or resistance training can help build and maintain muscle strength.'}
+]
+export default function Activity(){return <><PageHeading eyebrow="MOVE IN WAYS YOU ENJOY" title="Everyday activity guide" description="Choose movement that suits your abilities, starting point and environment. Build up gradually and allow time to recover."/><div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">{activities.map(a=><article className="surface-card" key={a.title}><div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700"><a.icon size={23}/></div><p className="text-[10px] font-bold uppercase tracking-widest text-emerald-700">{a.level}</p><h2 className="mt-2 text-lg font-bold text-slate-900">{a.title}</h2><p className="mt-3 text-sm leading-6 text-slate-500">{a.desc}</p></article>)}</div><section className="surface-card mt-6"><div className="flex items-center gap-3"><div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-700"><ShieldCheck/></div><h2 className="font-bold text-slate-900">Start where you are</h2></div><p className="mt-4 text-sm leading-7 text-slate-600">If you have been inactive, have a chronic condition, or experience pain, dizziness or unusual shortness of breath, seek appropriate professional advice before increasing activity. Stop if you feel unwell.</p></section></>}
